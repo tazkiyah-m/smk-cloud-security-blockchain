@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Security Architecture & Blockchain Layer - SMK Administration Demo</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Top Navigation Bar ────────────────────────────────────────────── -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <div class="brand-title">SMK Cloud Security & Blockchain</div>
+        <div class="brand-subtitle">Ijazah & Transkrip Digital Verifier Demo</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-view="overview">
+        <i class="fa-solid fa-network-wired"></i> Arsitektur Cloud
+      </button>
+      <button class="tab-btn" data-view="admin">
+        <i class="fa-solid fa-file-contract"></i> Portal Administrasi TU
+      </button>
+      <button class="tab-btn" data-view="verify">
+        <i class="fa-solid fa-stamp"></i> Verifikasi Publik
+      </button>
+      <button class="tab-btn" data-view="pentest">
+        <i class="fa-solid fa-bug"></i> Security Audit & Pentest
+      </button>
+    </nav>
+
+    <div class="student-badge">
+      <div class="student-status-dot"></div>
+      <div>
+        <div style="font-weight:600; color:var(--text-main);">TAZKIYAH</div>
+        <div style="color:var(--text-muted); font-size:0.75rem;">NIM: 105841114223 | Kelas 6JK</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VIEW 1: OVERVIEW & CLOUD ARCHITECTURE
+         ═══════════════════════════════════════════════════════════════════ -->
+    <section id="view-overview" class="view-content active">
+      <div class="hero-card">
+        <h1 class="hero-title">Cloud Security Architecture & Blockchain Layer</h1>
+        <p class="hero-desc">
+          Demonstrasi perancangan sistem keamanan administrasi SMK bertingkat tinggi (*Multi-tier Cloud Security*) 
+          berbasis **Zero Trust Architecture (ZTA)** serta pengamanan ijazah/transkrip nilai menggunakan **Smart Contract Blockchain** (EVM / Polygon).
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Topology Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-diagram-project" style="color:var(--accent-secondary);"></i> Topologi Multi-Tier Cloud VPC</h3>
+            <span class="badge badge-cyan">AWS / GCP Isolated</span>
+          </div>
+          <div class="topology-container">
+[ PUBLIC INTERNET ] ──> [ Cloud WAF / DDoS Guard ]
+                             │
+                             ▼ (HTTPS Port 443)
+┌────────────────────────────────────────────────────────┐
+│  PUBLIC SUBNET (DMZ Zone)                              │
+│  • Application Load Balancer (ALB) + NAT Gateway       │
+└────────────────────────────┬───────────────────────────┘
+                             │ TLS 1.3 Private Route
+                             ▼
+┌────────────────────────────────────────────────────────┐
+│  PRIVATE SUBNET (Application Layer)                    │
+│  • Web API Microservices (Containerized Nodes)         │
+│  • IAM Zero Trust Policy Enforcer                      │
+└────────────────────────────┬───────────────────────────┘
+                             │ Private Link / mTLS
+                             ▼
+┌────────────────────────────────────────────────────────┐
+│  ISOLATED DATA SUBNET (High Security Zone)             │
+│  • Encrypted Database (AES-256)                        │
+│  • Cloud KMS / HSM (Private Key Signing)               │
+│  • EVM Private Blockchain RPC Node                     │
+└────────────────────────────────────────────────────────┘
+          </div>
+        </div>
+
+        <!-- IAM Zero Trust Matrix Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-user-shield" style="color:var(--accent-purple);"></i> Zero Trust IAM RBAC Matrix</h3>
+            <span class="badge badge-purple">ZTA Policy</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peran (Role)</th>
+                  <th>Akses Web App</th>
+                  <th>Akses Blockchain</th>
+                  <th>MFA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Siswa</strong></td>
+                  <td>Read Nilai & Transkrip</td>
+                  <td>None</td>
+                  <td>Password + OTP</td>
+                </tr>
+                <tr>
+                  <td><strong>Guru</strong></td>
+                  <td>Input/Edit Nilai Kelas</td>
+                  <td>None</td>
+                  <td>TOTP App</td>
+                </tr>
+                <tr>
+                  <td><strong>Staf TU</strong></td>
+                  <td>Input Data & Draft PDF</td>
+                  <td>Prepare Tx Hash</td>
+                  <td>Hardware Key</td>
+                </tr>
+                <tr>
+                  <td><strong>Kepala Sekolah</strong></td>
+                  <td>Approve Kelulusan</td>
+                  <td>Sign Minting via KMS</td>
+                  <td>FIDO2 / Passkey</td>
+                </tr>
+                <tr>
+                  <td><strong>Mitra DUDI / Publik</strong></td>
+                  <td>Verify Portal Only</td>
+                  <td>Read Public Ledger</td>
+                  <td>None (Public)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features 3-Grid -->
+      <div class="grid-3">
+        <div class="card">
+          <h4 style="margin-bottom:0.5rem; color:var(--accent-secondary);"><i class="fa-solid fa-lock"></i> Data Encryption</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted);">
+            Data in Transit dilindungi protokol TLS 1.3 (ECDHE-RSA). Data at Rest dienkripsi dengan standar AES-256 dan kunci dikelola secara terisolasi via Cloud KMS/HSM.
+          </p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:0.5rem; color:var(--accent-primary);"><i class="fa-solid fa-cubes"></i> Blockchain Immutability</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted);">
+            Cryptographic Hash SHA-256 dokumen PDF Ijazah dicatat secara permanen di Smart Contract. Data tidak dapat diubah atau dihapus oleh siapapun.
+          </p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:0.5rem; color:var(--accent-success);"><i class="fa-solid fa-shield-cat"></i> Penetration Tested</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted);">
+            Telah diuji ketahannya terhadap OWASP Top 10 (SQLi, Stored XSS, IDOR Broken Access Control) dan Audit Smart Contract SCSVS.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VIEW 2: PORTAL ADMINISTRASI SMK (MINTING)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <section id="view-admin" class="view-content">
+      <div class="hero-card">
+        <h2 class="hero-title"><i class="fa-solid fa-file-contract" style="color:var(--accent-primary);"></i> Portal Administrasi SMK & Minting Blockchain</h2>
+        <p class="hero-desc">
+          Panel khusus Staf TU & Kepala Sekolah untuk mengunggah dokumen kelulusan, melakukan otorisasi digital via Cloud KMS, dan mendaftarkan SHA-256 Hash Ijazah ke Ledger Blockchain.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Minting Form -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-pen-nib"></i> Form Penerbitan Ijazah Baru</h3>
+            <span class="badge badge-purple">KMS Authorized</span>
+          </div>
+          <form id="mint-form">
+            <div class="form-group">
+              <label class="form-label">NIM / NISN Siswa</label>
+              <input type="text" id="mint-nim" class="form-input" placeholder="Contoh: 105841114225" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap Siswa</label>
+              <input type="text" id="mint-name" class="form-input" placeholder="Contoh: AHMAD HIDAYAT" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Jurusan SMK</label>
+              <select id="mint-jurusan" class="form-select" required>
+                <option value="Teknik Komputer & Jaringan (TKJ)">Teknik Komputer & Jaringan (TKJ)</option>
+                <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
+                <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+                <option value="Multimeda / Desain Grafis">Multimedia / Desain Grafis</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Unggah Berkas PDF Ijazah (Hitung SHA-256 Otomatis)</label>
+              <div id="admin-dropzone" class="dropzone">
+                <i class="fa-solid fa-file-pdf dropzone-icon"></i>
+                <p style="font-size:0.9rem; color:var(--text-main);">Klik atau seret berkas PDF Ijazah ke sini</p>
+                <p id="admin-filename-display" style="font-size:0.8rem; color:var(--accent-secondary); margin-top:0.4rem;"></p>
+                <input type="file" id="admin-file-input" accept=".pdf,.png,.jpg" style="display:none;">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Cryptographic Hash SHA-256 (Otomatis)</label>
+              <input type="text" id="admin-calculated-hash" class="form-input font-mono" placeholder="0x..." readonly style="color:#38bdf8;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <i class="fa-solid fa-cube"></i> Sign via KMS & Mint to Blockchain
+            </button>
+          </form>
+        </div>
+
+        <!-- Ledger Live Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-database"></i> Registered Blockchain Ledger</h3>
+            <span class="badge badge-success">Live EVM Sync</span>
+          </div>
+          <div class="table-wrapper" style="max-height: 480px; overflow-y: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIM</th>
+                  <th>Nama Siswa</th>
+                  <th>Jurusan</th>
+                  <th>SHA-256 Hash</th>
+                  <th>Waktu</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VIEW 3: PORTAL VERIFIKASI PUBLIK
+         ═══════════════════════════════════════════════════════════════════ -->
+    <section id="view-verify" class="view-content">
+      <div class="hero-card">
+        <h2 class="hero-title"><i class="fa-solid fa-stamp" style="color:var(--accent-secondary);"></i> Portal Verifikasi Keaslian Ijazah Publik</h2>
+        <p class="hero-desc">
+          Universitas, Perusahaan, atau Pihak Ketiga dapat mengunggah berkas PDF Ijazah untuk melakukan pengecekan keabsahan dokumen secara otomatis terhadap catatan Ledger Blockchain.
+        </p>
+      </div>
+
+      <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fa-solid fa-upload"></i> Unggah Dokumen Ijazah untuk Diverifikasi</h3>
+          <span class="badge badge-cyan">Zero Server Storage</span>
+        </div>
+
+        <div id="verify-dropzone" class="dropzone" style="padding: 3rem;">
+          <i class="fa-solid fa-shield-virus dropzone-icon" style="font-size:3.5rem;"></i>
+          <h3 style="margin-bottom:0.5rem;">Drag & Drop Berkas PDF Ijazah di Sini</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Atau klik untuk memilih berkas dari komputer Anda</p>
+          <p id="verify-filename" style="color:var(--accent-secondary); font-weight:600; margin-top:1rem;"></p>
+          <input type="file" id="verify-file-input" accept=".pdf,.png,.jpg" style="display:none;">
+        </div>
+
+        <!-- Result Box (Injected via JS) -->
+        <div id="verification-result" class="verification-result-box"></div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         VIEW 4: SECURITY AUDIT & PENTEST LAB
+         ═══════════════════════════════════════════════════════════════════ -->
+    <section id="view-pentest" class="view-content">
+      <div class="hero-card">
+        <h2 class="hero-title"><i class="fa-solid fa-bug" style="color:var(--accent-danger);"></i> Security Audit & Penetration Testing Simulator</h2>
+        <p class="hero-desc">
+          Simulasi pengujian keamanan sistem berbasis standar OWASP WSTG v4.2 dan SCSVS (Smart Contract Security Verification Standard).
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Pentest Card 1 -->
+        <div class="card">
+          <h4 style="margin-bottom:0.5rem; color:var(--accent-danger);"><i class="fa-solid fa-user-lock"></i> 1. IDOR / RBAC Bypass</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Menguji penyerang dengan akun Siswa yang mencoba memanggil API perbaikan nilai milik Guru (<code>POST /api/v1/grades/update</code>).
+          </p>
+          <button class="btn btn-secondary" onclick="runPentestIDOR()" style="width:100%;">
+            <i class="fa-solid fa-play"></i> Jalankan Tes IDOR
+          </button>
+        </div>
+
+        <!-- Pentest Card 2 -->
+        <div class="card">
+          <h4 style="margin-bottom:0.5rem; color:var(--accent-warning);"><i class="fa-solid fa-code"></i> 2. SQL Injection & XSS</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Menyuntikkan payload SQLi (<code>' OR '1'='1</code>) dan Stored XSS pada form pencarian ijazah.
+          </p>
+          <button class="btn btn-secondary" onclick="runPentestSQLi()" style="width:100%;">
+            <i class="fa-solid fa-play"></i> Jalankan Tes SQLi
+          </button>
+        </div>
+
+        <!-- Pentest Card 3 -->
+        <div class="card">
+          <h4 style="margin-bottom:0.5rem; color:var(--accent-purple);"><i class="fa-solid fa-file-pen"></i> 3. Document Tampering Demo</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Mengubah 1 karakter huruf pada berkas PDF Ijazah asli dan melihat efeknya pada validasi Hash SHA-256.
+          </p>
+          <button class="btn btn-secondary" onclick="runPentestTamperDemo()" style="width:100%;">
+            <i class="fa-solid fa-play"></i> Jalankan Tes Tampering
+          </button>
+        </div>
+      </div>
+
+      <!-- Audit Terminal Console -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fa-solid fa-terminal"></i> Security Audit Log Console</h3>
+          <span class="badge badge-success">Live Telemetry</span>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="term-dot red"></div>
+            <div class="term-dot yellow"></div>
+            <div class="term-dot green"></div>
+            <span style="font-size:0.75rem; color:var(--text-muted);">audit-telemetry@cloud-sec-smk:~#</span>
+          </div>
+          <div id="audit-terminal-body" class="terminal-body">
+            <p>[INIT] Security Telemetry Console active.</p>
+            <p>[ZTA ENFORCE] TLS 1.3 Active | WAF Filtering Enabled | KMS HSM Status: ONLINE</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 TAZKIYAH (NIM: 105841114223) — Universitas Muhammadiyah Makassar</p>
+    <p style="font-size:0.75rem; margin-top:0.3rem;">Cloud Security Architecture & Blockchain Layer Final Project Demo</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
