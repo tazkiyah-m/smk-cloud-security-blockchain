@@ -8,7 +8,7 @@
 Repositori ini berisi perancangan arsitektur keamanan awan (*Cloud Security Architecture*) bertingkat (*Multi-tier*) berbasis **Zero Trust Architecture (ZTA)** serta integrasi **Blockchain Layer** untuk penerbitan dan verifikasi keabsahan dokumen ijazah digital dan transkrip nilai SMK.
 
 > **Mata Kuliah:** Cloud Security Architecture  
-> **Disusun Oleh:** TAZKIYAH | **NIM:** 105841114223  
+> **Disusun Oleh:** MUH. TAZKIYAH ISLAM KAMALUDDIN | **NIM:** 105841110823  
 > **Program Studi:** Teknik Informatika, Universitas Muhammadiyah Makassar  
 > **Tahun:** 2026  
 
@@ -28,9 +28,12 @@ Repositori ini berisi perancangan arsitektur keamanan awan (*Cloud Security Arch
 
 ```text
 uas2/
+├── index.html                                      # Interactive Web Portal UI
+├── app.js                                          # Application Logic & Blockchain Web3 Simulator
+├── styles.css                                      # Styling System
+├── SmartContract_Ijazah.sol                        # Smart Contract Solidity v0.8.20
 ├── Laporan_Final_Cloud_Security_Architecture.md    # Dokumen Laporan Utama (Markdown)
 ├── Laporan_Final_Cloud_Security_Architecture.docx  # Formatted Word Document
-├── SmartContract_Ijazah.sol                        # Smart Contract Solidity v0.8.20
 ├── Tugas_Final_Cloud_Security_Architecture_SMK_Blockchain.docx # Outlines & Spec
 ├── build_docx.py                                   # Python Script Generator for DOCX
 └── README.md                                       # Repositori Overview
@@ -50,4 +53,4 @@ uas2/
 ---
 
 ## 📜 Lisensi & Hak Cipta
-© 2026 EKO PRASETYO ADI NUGROHO (NIM: 105841114223) — Universitas Muhammadiyah Makassar.
+© 2026 TAZKIYAH (NIM: 105841110823) — Universitas Muhammadiyah Makassar.

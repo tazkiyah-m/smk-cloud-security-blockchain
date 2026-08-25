@@ -6,7 +6,7 @@
 const blockchainLedger = {
   // Hash -> Certificate Object
   "a3f5b79e1c2d3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a": {
-    nim: "105841114223",
+    nim: "105841110823",
     name: "TAZKIYAH",
     jurusan: "Teknik Komputer & Jaringan (TKJ)",
     tahunLulus: "2026",
@@ -31,7 +31,7 @@ const blockchainLedger = {
 const auditLogs = [
   "[SYSTEM INIT] Zero Trust IAM & Cloud KMS Connected.",
   "[BLOCKCHAIN] SmartContract `IjazahVerificator.sol` deployed at 0x71C...4E9.",
-  "[MINT SUCCESS] Certificate minted for TAZKIYAH (NIM: 105841114223).",
+  "[MINT SUCCESS] Certificate minted for TAZKIYAH (NIM: 105841110823).",
   "[MINT SUCCESS] Certificate minted for SITI NURHALIZA (NIM: 105841114224)."
 ];
 

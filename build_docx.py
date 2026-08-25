@@ -78,7 +78,7 @@ def create_report():
 
     info = [
         ("Disusun Oleh", "TAZKIYAH"),
-        ("NIM",          "105841114223"),
+        ("NIM",          "105841110823"),
         ("Mata Kuliah",  "CLOUD SECURITY ARCHITECTURE"),
         ("Kelas",        "6JK"),
         ("Program Studi","Teknik Informatika"),

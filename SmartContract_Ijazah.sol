@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 /**
  * @title IjazahVerificator
- * @author Tazkiyah (105841114223)
+ * @author Tazkiyah (105841110823)
  * @dev Smart Contract untuk Penerbitan dan Verifikasi Ijazah Digital SMK berbasis Cryptographic Hash (SHA-256)
  */
 contract IjazahVerificator {
